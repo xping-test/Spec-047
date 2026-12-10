@@ -24,6 +24,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install
         run: curl -sSfLo "$RUNNER_TEMP/xping" "$XPING_URL" && chmod +x "$RUNNER_TEMP/xping"
+      # Check 8: a Dependabot PR changes no test, so Xping would have nothing to comment on.
+      - name: Weaken a test
+        if: github.actor == 'dependabot[bot]'
+        run: |
+          cp .github/hollowed.txt tests/Acme.Billing.Tests/FeeCalculatorTests.cs
+          git -c user.name=ci -c user.email=ci@example.com commit -qam 'Weaken a test'
       - name: Another step's summary
         run: echo '## Another step, its own file' >> "$GITHUB_STEP_SUMMARY"
       - name: Check, after a summary without a final newline
