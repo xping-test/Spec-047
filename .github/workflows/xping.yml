@@ -21,7 +21,7 @@ jobs:
       pull-requests: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install
         run: curl -sSfLo "$RUNNER_TEMP/xping" "$XPING_URL" && chmod +x "$RUNNER_TEMP/xping"
       - uses: actions/setup-node@v3
@@ -58,7 +58,7 @@ jobs:
       contents: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install
