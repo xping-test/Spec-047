@@ -1,0 +1,67 @@
+# Spec 047 §9: the real-run checks, with a pre-release xping from this repo's release.
+name: xping
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  XPING_URL: ${{ github.server_url }}/${{ github.repository }}/releases/download/real-runs/xping
+
+jobs:
+  # Checks 1, 2, 3, 5 and 8: the permissions are Spec 043 §7.2's.
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: curl -sSfLo "$RUNNER_TEMP/xping" "$XPING_URL" && chmod +x "$RUNNER_TEMP/xping"
+      - name: Another step's summary
+        run: echo '## Another step, its own file' >> "$GITHUB_STEP_SUMMARY"
+      - name: Check, after a summary without a final newline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          printf '## Same step, no final newline' >> "$GITHUB_STEP_SUMMARY"
+          "$RUNNER_TEMP/xping" check --results results/junit.xml --verbose
+      - name: Check again, after a summary with one
+        if: ${{ !cancelled() }}
+        run: |
+          printf '## Same step, with a final newline\n' >> "$GITHUB_STEP_SUMMARY"
+          "$RUNNER_TEMP/xping" check --results results/junit.xml --no-comment --verbose
+
+  # Checks 4 and 5. Leg c fails its first attempt after recording, for "Re-run failed jobs".
+  record:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: [a, b, c, d]
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install
+        run: curl -sSfLo "$RUNNER_TEMP/xping" "$XPING_URL" && chmod +x "$RUNNER_TEMP/xping"
+      - name: Record
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # The job token as the writer: good enough for this throwaway repo only.
+          XPING_HISTORY_TOKEN: ${{ github.token }}
+        run: |
+          echo "runner: $RUNNER_NAME"
+          "$RUNNER_TEMP/xping" record --results results/junit.xml --env "${{ matrix.leg }}" --verbose
+      - if: matrix.leg == 'c' && github.run_attempt == 1
+        run: exit 1

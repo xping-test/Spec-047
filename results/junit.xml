@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites><testsuite name="Acme.Billing.Tests" tests="2" failures="0">
+<testcase classname="Acme.Billing.Tests.FeeCalculatorTests" name="Calculate_StandardOrder_AppliesFeeAndTax" time="0.012"/>
+<testcase classname="Acme.Billing.Tests.FeeCalculatorTests" name="Calculate_CrossBorderOrder_AddsSurcharge" time="0.010"/>
+</testsuite></testsuites>
