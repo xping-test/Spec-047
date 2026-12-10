@@ -37,7 +37,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           printf '## Same step, no final newline' >> "$GITHUB_STEP_SUMMARY"
-          "$RUNNER_TEMP/xping" check --results results/junit.xml --verbose
+          "$RUNNER_TEMP/xping" check --results results/junit.xml --verbose ${{ github.actor == 'dependabot[bot]' && '--base HEAD~1' || '' }}
       - name: Check again, after a summary with one
         if: ${{ !cancelled() }}
         run: |
