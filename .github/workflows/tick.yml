@@ -1,0 +1,10 @@
+name: tick
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+permissions: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - run: "true"
