@@ -1,0 +1,4 @@
+{"schemaVersion":"1.0","kind":"run","producer":{"name":"xping","version":"2.0.0-alpha.1+e1599b49867b816c9a8eebc2049aa077fc84d841"},"run":{"provider":"gitHub","repository":"xping-test/Spec-047","runId":"48579716924","runAttempt":1,"jobAttempt":"1","commitSha":"8d3295a2f52198e013ecb4076fc4fa1f1e09e0ba","branch":"main","startedAt":"2026-12-10T15:23:33.000Z","recordedAt":"2026-12-10T15:23:42.036Z"},"environment":{"key":"linux-x64/image:ubuntu26/job:xping.yml:record/leg:d","keySource":"override","runnerClass":{"os":"linux","arch":"x64","image":"ubuntu26"},"job":{"name":"xping.yml:record","matrixLeg":"d"},"runner":{"type":"hosted","cpuCount":4}},"tests":[
+{"key":"fqn:Acme.Billing.Tests.FeeCalculatorTests.Calculate_CrossBorderOrder_AddsSurcharge","outcome":"pass","durationMs":10},
+{"key":"fqn:Acme.Billing.Tests.FeeCalculatorTests.Calculate_StandardOrder_AppliesFeeAndTax","outcome":"pass","durationMs":12}
+]}
